@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LDTECELETRICA - Calculadora Solar Fotovoltaica Premium</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #03050b);
+      color: white;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(5, 10, 25, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(0, 255, 255, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .title {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #38bdf8, #00e0ff, #2dd4bf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 40px;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .badge-chip {
+      background: rgba(56,189,248,0.12);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(56,189,248,0.3);
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(10, 16, 32, 0.95));
+      border-radius: 28px;
+      padding: 26px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 20px rgba(0, 200, 255, 0.1);
+    }
+
+    .card h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #7dd3fc;
+      border-left: 4px solid #0ea5e9;
+      padding-left: 16px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #cbd5e6;
+      font-size: 0.9rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 1.5px solid #1e293b;
+      background: #0a0f1c;
+      color: #f1f5f9;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #38bdf8;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 30px;
+      padding: 16px;
+      border: none;
+      border-radius: 28px;
+      background: linear-gradient(95deg, #0ea5e9, #06b6d4);
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 5px 15px rgba(14, 165, 233, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(14, 165, 233, 0.5);
+      filter: brightness(1.05);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .result-card {
+      background: rgba(0, 20, 40, 0.5);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(56,189,248,0.2);
+    }
+
+    .result-card .value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #00e0ff;
+      line-height: 1.2;
+    }
+
+    .result-card .label {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .finance-badge {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #facc15;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+    }
+
+    th {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .footer-logo {
+      margin-top: 45px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #00c6ff, #00ffaa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 15px rgba(0,255,170,0.3);
+      transform: perspective(600px) rotateX(2deg);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1e293b;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: #38bdf8;
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 18px; }
+      .title { font-size: 2rem; }
+      .result-card .value { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="title">☀️ LDTECELETRICA • SOLAR MASTER</div>
+  <div class="subtitle">
+    <span class="badge-chip">🔧 Dimensionamento Inteligente</span>
+    <span class="badge-chip">📊 Orçamento em Tempo Real</span>
+    <span class="badge-chip">⚡ Eficiência Garantida</span>
+  </div>
+
+  <div class="grid-2col">
+    <!-- Painel de Entrada -->
+    <div class="card">
+      <h2>📋 Dados do Projeto</h2>
+      <label>🏠 Consumo Médio Mensal <span style="color:#7dd3fc;">(kWh)</span></label>
+      <input type="number" id="consumo" value="550" placeholder="Ex: 550 kWh">
+
+      <label>📍 Cidade / UF</label>
+      <input type="text" id="cidade" value="São Paulo - SP" placeholder="Cidade e estado">
+
+      <label>🔆 Irradiância Solar Local (kWh/m²/dia)</label>
+      <select id="irradiancia">
+        <option value="4.2">Região Sul (4.2)</option>
+        <option value="4.8">Região Sudeste (4.8)</option>
+        <option value="5.2">Região Centro-Oeste (5.2)</option>
+        <option value="5.5" selected>Região Nordeste (5.5)</option>
+        <option value="5.6">Região Norte (5.6)</option>
+        <option value="4.9">Personalizado</option>
+      </select>
+
+      <label>🏗️ Tipo de Telhado</label>
+      <select id="telhado">
+        <option>Metálico</option>
+        <option>Cerâmico</option>
+        <option>Fibrocimento</option>
+        <option>Laje</option>
+      </select>
+
+      <label>⚙️ Padrão de Entrada</label>
+      <select id="padrao">
+        <option>Monofásico</option>
+        <option>Bifásico</option>
+        <option>Trifásico</option>
+      </select>
+
+      <label>💲 Valor Médio por kWp (R$)</label>
+      <input type="number" id="valorWp" value="3200" step="100" placeholder="Custo por kWp">
+
+      <label>📈 Perdas do Sistema (%)</label>
+      <input type="number" id="perdas" value="18" step="1" placeholder="Sombreamento, cabos, etc">
+
+      <button onclick="calcularSistemaAvancado()">🚀 CALCULAR SISTEMA PERFEITO</button>
+    </div>
+
+    <!-- Resultados Técnicos Avançados -->
+    <div class="card">
+      <h2>📊 Resumo do Sistema</h2>
+      <div id="resultadoPreview">
+        <div class="result-grid" id="dashboardMetrics">
+          <div class="result-card"><div class="value">—</div><div class="label">Potência (kWp)</div></div>
+          <div class="result-card"><div class="value">—</div><div class="label">Módulos 550W</div></div>
+          <div class="result-card"><div class="value">—</div><div class="label">Área (m²)</div></div>
+          <div class="result-card"><div class="value">—</div><div class="label">Inversor (kW)</div></div>
+          <div class="result-card"><div class="value">—</div><div class="label">Geração Anual (MWh)</div></div>
+          <div class="result-card"><div class="value finance-badge">—</div><div class="label">Orçamento Total</div></div>
+        </div>
+        <div id="detalhesAdicionais" style="margin-top: 20px; background: #0a0f1c; border-radius: 20px; padding: 15px;">
+          <p style="color:#94a3b8; text-align:center;">Preencha e clique em calcular para obter análise completa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de Materiais + Financiamento -->
+  <div class="card" style="margin-top: 8px;">
+    <h2>📦 Lista de Materiais + Detalhamento Técnico</h2>
+    <div style="overflow-x: auto;">
+      <table id="tabelaMateriais">
+        <thead><tr><th>Material</th><th>Especificação</th><th>Quantidade</th></tr></thead>
+        <tbody><tr><td colspan="3" style="text-align:center">Aguardando cálculo...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Análise de Retorno Financeiro -->
+  <div class="card" style="margin-top: 8px;">
+    <h2>💰 Análise de Retorno (Payback & Economia)</h2>
+    <div id="analiseFinanceira" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between;">
+      <div style="flex:1; min-width: 200px;"><span class="badge">💰 Economia Mensal Estimada</span><br><span id="economiaMensal" style="font-size: 1.8rem; font-weight: bold; color:#4ade80;">R$ 0</span></div>
+      <div style="flex:1;"><span class="badge">⏱️ Tempo de Retorno (Payback)</span><br><span id="payback" style="font-size: 1.5rem; font-weight: bold; color:#facc15;">—</span></div>
+      <div style="flex:1;"><span class="badge">📈 Economia em 25 anos</span><br><span id="economia25" style="font-size: 1.5rem; font-weight: bold; color:#2dd4bf;">R$ —</span></div>
+      <div style="flex:1;"><span class="badge">🔁 CO₂ Evitado (kg/ano)</span><br><span id="co2" style="font-size: 1.5rem; font-weight: bold; color:#86efac;">—</span></div>
+    </div>
+  </div>
+
+  <div class="footer-logo">
+    ⚡ LDTECELETRICA • ENERGIA QUE TRANSFORMA ⚡
+  </div>
+</div>
+
+<script>
+  // Mapeamento básico tarifa média Brasil (R$/kWh)
+  const tarifaMediaKwh = 0.95; // média nacional com impostos
+
+  function calcularSistemaAvancado() {
+    // Captura inputs
+    let consumo = parseFloat(document.getElementById('consumo').value);
+    const cidade = document.getElementById('cidade').value || "Local não informado";
+    let irradiancia = parseFloat(document.getElementById('irradiancia').value);
+    const telhado = document.getElementById('telhado').value;
+    const padrao = document.getElementById('padrao').value;
+    let custoPorKwpHibrido = parseFloat(document.getElementById('valorWp').value);
+    let perdasPercent = parseFloat(document.getElementById('perdas').value);
+
+    if (isNaN(consumo) || consumo <= 0) {
+      alert("Informe um consumo mensal válido (kWh)");
+      return;
+    }
+    if (isNaN(irradiancia) || irradiancia <= 0) irradiancia = 5.0;
+    if (isNaN(custoPorKwpHibrido) || custoPorKwpHibrido <= 0) custoPorKwpHibrido = 3500;
+    if (isNaN(perdasPercent)) perdasPercent = 18;
+
+    // Cálculo profissional de dimensionamento fotovoltaico (método EPIA/PVGIS)
+    // Potência do sistema (kWp) = (Consumo mensal / 30) / (Irradiância * Eficiência média)
+    // Eficiência do sistema = (100% - perdas%) / 100
+    const eficienciaSistema = (100 - perdasPercent) / 100;
+    const energiaDiariaNecessaria = consumo / 30; // kWh/dia
+    const horasSolEquivalentes = irradiancia; // kWh/m²/dia
+    const potenciaSistemaKWp = (energiaDiariaNecessaria / (horasSolEquivalentes * eficienciaSistema)).toFixed(2);
+    let potenciaKWp = parseFloat(potenciaSistemaKWp);
+    if (potenciaKWp < 0.5) potenciaKWp = 0.8; // mínimo técnico
+
+    // Painéis de 550W (0.55 kWp)
+    const potenciaPainel = 0.55;
+    let qtdPaineis = Math.ceil(potenciaKWp / potenciaPainel);
+    const potenciaFinalReal = (qtdPaineis * potenciaPainel).toFixed(2);
+    const potenciaFinalRealNum = parseFloat(potenciaFinalReal);
+
+    // Área necessária (cada painel ~2.3m² considerando espaçamento)
+    const areaPorPainel = 2.35;
+    let areaTotal = (qtdPaineis * areaPorPainel).toFixed(1);
+
+    // Inversor: potência mínima entre 0.8 e 1.2 da potência array
+    let potenciaInversor = Math.max(3, Math.ceil(potenciaFinalRealNum * 0.9));
+    if (padrao === "Monofásico" && potenciaInversor > 7.5) potenciaInversor = 7.5;
+    if (padrao === "Bifásico" && potenciaInversor > 15) potenciaInversor = 15;
+    if (padrao === "Trifásico" && potenciaInversor > 30) potenciaInversor = Math.min(30, potenciaInversor);
+    potenciaInversor = Math.ceil(potenciaInversor);
+
+    // ORÇAMENTO COMPLETO
+    const valorSistemaBase = potenciaFinalRealNum * custoPorKwpHibrido;
+    // Adicionais estruturais e elétricos
+    let adicionalEstrutura = qtdPaineis * 180;   // R$ 180 por kit fixação
+    let adicionalCabos = qtdPaineis * 95;
+    let protecoes = 850;
+    let maoDeObra = potenciaFinalRealNum * 450;
+    let outros = 700;
+    let valorTotalOrcamento = valorSistemaBase + adicionalEstrutura + adicionalCabos + protecoes + maoDeObra + outros;
+
+    // Geração anual estimada (kWh)
+    const geracaoDiaria = potenciaFinalRealNum * irradiancia * eficienciaSistema;
+    const geracaoMensal = geracaoDiaria * 30;
+    const geracaoAnual = geracaoDiaria * 365;
+    const geracaoAnualMWh = (geracaoAnual / 1000).toFixed(1);
+
+    // Economia mensal (com base no consumo coberto)
+    let economiaMensalValor = Math.min(consumo, geracaoMensal) * tarifaMediaKwh;
+    economiaMensalValor = Math.round(economiaMensalValor * 100) / 100;
+
+    const paybackMeses = (valorTotalOrcamento / economiaMensalValor);
+    let paybackAnos = (paybackMeses / 12).toFixed(1);
+    if (economiaMensalValor <= 0) paybackAnos = "N/D";
+
+    const economia25Anos = (economiaMensalValor * 12 * 25 * 0.85).toFixed(0); // com ajuste de inflação conservadora
+    const co2EvitadoAnual = (geracaoAnual * 0.084).toFixed(0); // kg CO2/kWh (média Brasil)
+
+    // Atualizar DASHBOARD
+    document.getElementById('dashboardMetrics').innerHTML = `
+      <div class="result-card"><div class="value">${potenciaFinalReal} kWp</div><div class="label">Potência (kWp)</div></div>
+      <div class="result-card"><div class="value">${qtdPaineis} un</div><div class="label">Módulos 550W</div></div>
+      <div class="result-card"><div class="value">${areaTotal} m²</div><div class="label">Área (m²)</div></div>
+      <div class="result-card"><div class="value">${potenciaInversor} kW</div><div class="label">Inversor (kW)</div></div>
+      <div class="result-card"><div class="value">${geracaoAnualMWh} MWh</div><div class="label">Geração Anual</div></div>
+      <div class="result-card"><div class="value finance-badge">${valorTotalOrcamento.toLocaleString('pt-BR', {style:'currency',currency:'BRL'})}</div><div class="label">Orçamento Total</div></div>
+    `;
+
+    // Detalhes adicionais
+    document.getElementById('detalhesAdicionais').innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content: space-between;">
+        <div><span class="badge">📍 ${cidade}</span></div>
+        <div><span class="badge">🏠 Telhado: ${telhado}</span></div>
+        <div><span class="badge">⚡ Padrão: ${padrao}</span></div>
+        <div><span class="badge">☀️ Irrad.: ${irradiancia} kWh/m²/dia</span></div>
+        <div><span class="badge">🔧 Perdas: ${perdasPercent}%</span></div>
+        <div><span class="badge">⚙️ Eficiência: ${(eficienciaSistema*100).toFixed(0)}%</span></div>
+        <div><span class="badge">📅 Geração Mensal: ${geracaoMensal.toFixed(0)} kWh</span></div>
+        <div><span class="badge">🏷️ R$/kWp: R$ ${custoPorKwpHibrido}</span></div>
+      </div>
+    `;
+
+    // Tabela de Materiais ultra detalhada
+    const stringBox = (potenciaInversor <= 7.5 ? "1 String Box CC" : "2 String Box CC");
+    const disjuntores = (padrao === "Trifásico" ? "Kit 3P" : "Kit Monofásico/Bifásico");
+    const cabosMetros = (qtdPaineis * 14);
+    const conectores = (qtdPaineis * 2 + 4);
+
+    document.getElementById('tabelaMateriais').innerHTML = `
+      <tr><td>🔘 Módulo Fotovoltaico 550W Policristalino/Monocristalino</td><td>Garantia 25 anos, 550Wp</td><td>${qtdPaineis} un</td></tr>
+      <tr><td>⚡ Inversor Grid-Tie</td><td>${potenciaInversor} kW, MPPT duplo, IP65</td><td>1 un</td></tr>
+      <tr><td>🏗️ Estrutura Metálica para ${telhado}</td><td>Perfil alumínio + trilhos</td><td>${qtdPaineis} kits</td></tr>
+      <tr><td>🔌 Cabo Solar 6mm² (PV)</td><td>Classe 2, 1500V, UV resistente</td><td>${cabosMetros} metros</td></tr>
+      <tr><td>⚙️ Conector MC4</td><td>Estanque IP68</td><td>${conectores} pares</td></tr>
+      <tr><td>📦 ${stringBox}</td><td>Fusíveis + DPS + Disjuntores CC</td><td>1 conjunto</td></tr>
+      <tr><td>🛡️ Quadro de Proteção CA</td><td>DPS + Disjuntor CA + DR</td><td>1 kit ${disjuntores}</td></tr>
+      <tr><td>⛓️ Sistema de Aterramento</td><td>Haste + caixa + conector</td><td>1 kit</td></tr>
+      <tr><td>📊 Monitoramento WiFi</td><td>App/Web</td><td>1 un</td></tr>
+      <tr><td>🧰 Mão de obra + Projeto + Documentação</td><td>Instalação homologada</td><td>1 serviço</td></tr>
+    `;
+
+    // Análise financeira avançada
+    document.getElementById('economiaMensal').innerHTML = `R$ ${economiaMensalValor.toFixed(2)}`;
+    let paybackTexto = (paybackMeses > 0 && isFinite(paybackMeses)) ? `${(paybackMeses).toFixed(1)} meses (${paybackAnos} anos)` : "Inválido";
+    document.getElementById('payback').innerHTML = paybackTexto;
+    document.getElementById('economia25').innerHTML = `R$ ${parseFloat(economia25Anos).toLocaleString('pt-BR')}`;
+    document.getElementById('co2').innerHTML = `${co2EvitadoAnual} kg/ano`;
+
+    // Geração de relatório completo (exibir em um console suave)
+    const relatorioCompleto = `
+      🟢 SISTEMA LDTECELETRICA 🟢
+      Cliente: ${cidade}
+      Consumo: ${consumo} kWh/mês
+      Potência Instalada: ${potenciaFinalReal} kWp
+      Módulos: ${qtdPaineis} x 550W
+      Geração média mensal: ${geracaoMensal.toFixed(0)} kWh
+      Cobertura do consumo: ${Math.min(100, ((geracaoMensal/consumo)*100).toFixed(0))}%
+      Investimento total: ${valorTotalOrcamento.toLocaleString('pt-BR', {style:'currency',currency:'BRL'})}
+      Economia mensal: R$ ${economiaMensalValor.toFixed(2)}
+      Payback estimado: ${paybackTexto}
+      CO2 deixará de emitir: ${co2EvitadoAnual} kg/ano 🌱
+    `;
+    console.log(relatorioCompleto);
+    
+    // Se quiser um efeito extra de animação no botão
+    const btn = document.querySelector('button');
+    btn.style.transform = 'scale(0.99)';
+    setTimeout(() => { btn.style.transform = ''; }, 150);
+  }
+
+  // Executar simulação inicial automática com valores padrão para demonstrar
+  window.addEventListener('DOMContentLoaded', () => {
+    calcularSistemaAvancado();
+    // Adicionar evento para mudanças dinâmicas opcionais
+    const inputs = ['consumo', 'cidade', 'irradiancia', 'telhado', 'padrao', 'valorWp', 'perdas'];
+    inputs.forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.addEventListener('change', () => calcularSistemaAvancado());
+      if(el && el.tagName === 'INPUT' && el.type !== 'number') el.addEventListener('input', () => calcularSistemaAvancado());
+    });
+  });
+</script>
+</body>
+</html>
